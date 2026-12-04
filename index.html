@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AzGuard - Find and clean up forgotten cloud resources</title>
-    <meta name="description" content="Find and clean up forgotten and AI-created Azure and AWS resources. azguard cleanup dry-runs until --apply. Free open-source CLI with free-tier and credit tracking.">
+    <meta name="description" content="Find and clean up forgotten cloud resources on Azure and AWS. AzGuard is a free, open-source, CLI-only tool. azguard cleanup is a dry run until --apply.">
     <meta property="og:title" content="AzGuard - Find and clean up forgotten cloud resources">
     <meta property="og:description" content="Find and clean up forgotten and AI-created Azure and AWS resources. azguard cleanup dry-runs until --apply. Free open-source CLI with free-tier and credit tracking.">
     <meta property="og:type" content="website">
@@ -12,6 +12,24 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="AzGuard - Find and clean up forgotten cloud resources">
     <meta name="twitter:description" content="Find and clean up forgotten and AI-created Azure and AWS resources. azguard cleanup dry-runs until --apply. Free open-source CLI with free-tier and credit tracking.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AzGuard",
+        "description": "Find and clean up forgotten cloud resources on Azure and AWS. AzGuard is a free, open-source, CLI-only tool. azguard cleanup is a dry run until --apply.",
+        "license": "MIT",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "downloadUrl": "https://github.com/cdobratz/AzGuard/releases/latest",
+        "codeRepository": "https://github.com/cdobratz/AzGuard"
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +103,44 @@
         .example-caption { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
         code { font-family: 'SF Mono', 'Monaco', 'Consolas', monospace; }
         .install code { display: block; background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; font-size: 14px; text-align: left; overflow-x: auto; }
+        .command-block { position: relative; }
+        .command-block code { padding-right: 96px; white-space: pre-wrap; }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 1;
+            box-sizing: border-box;
+            width: 72px;
+            height: 28px;
+            margin: 0;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-alt);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 26px;
+            text-align: center;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .copy-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .copy-btn.is-copied { border-color: var(--primary); color: var(--primary); }
+        .copy-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
         .hero code, .problem-item code, .feature-card code, .example-caption code { display: inline; background: #f3f3f3; color: inherit; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
         details { max-width: 600px; margin: 24px auto 0; text-align: center; }
         details summary { cursor: pointer; padding: 12px; background: var(--bg-alt); border-radius: 8px; font-weight: 500; }
@@ -244,15 +300,24 @@
             <div class="install-recommended">
                 <h3>📦 Package Manager (Recommended)</h3>
                 <p class="install-platform">macOS/Linux</p>
-                <code>brew install cdobratz/azguard/azguard</code>
+                <div class="command-block">
+                    <code>brew install cdobratz/azguard/azguard</code>
+                    <button type="button" class="copy-btn" aria-label="Copy Homebrew install command" data-copied-label="Copied Homebrew install command">Copy</button>
+                </div>
                 <p class="install-platform">Windows</p>
-                <code>scoop bucket add azguard https://github.com/cdobratz/scoop-azguard
+                <div class="command-block">
+                    <code>scoop bucket add azguard https://github.com/cdobratz/scoop-azguard
 scoop install azguard</code>
+                    <button type="button" class="copy-btn" aria-label="Copy Scoop install command" data-copied-label="Copied Scoop install command">Copy</button>
+                </div>
             </div>
             
             <div class="install-oneliner">
                 <h3>🚀 One-Line Install (macOS and Linux)</h3>
-                <code>curl -sSL https://azguard.dev/install.sh | bash</code>
+                <div class="command-block">
+                    <code>curl -sSL https://azguard.dev/install.sh | bash</code>
+                    <button type="button" class="copy-btn" aria-label="Copy one-line install command" data-copied-label="Copied one-line install command">Copy</button>
+                </div>
                 <p class="install-note">linux and darwin, amd64 and arm64. The script checks the release checksum before it installs. On Windows, use Scoop above.</p>
             </div>
             
@@ -265,6 +330,7 @@ scoop install azguard</code>
                     Available for Windows, macOS (Intel & Apple Silicon), and Linux
                 </p>
             </details>
+            <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
     </section>
 
@@ -282,5 +348,6 @@ scoop install azguard</code>
             </p>
         </div>
     </footer>
+    <script src="copy.js"></script>
 </body>
 </html>
